@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Securing SED Shed</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;650;700&display=swap">
 <style>
 :root {
-	--bg: #f4f2ec;
+	--navy: #283583;
+	--teal: #2f6b57;
+	--lime: #61a83f;
+	--lime-dark: #3c6428;
+	--paper: #f0f0ed;
+	--bg: var(--paper);
 	--surface: #ffffff;
-	--ink: #14161f;
-	--muted: #5b6070;
-	--line: #14161f1a;
-	--accent: #2b3a8f;
-	--accent-2: #2f7a5f;
-	--accent-3: #e0743a;
+	--ink: #252d4f;
+	--muted: #575d6b;
+	--line: #ddddd8;
+	--accent: var(--teal);
+	--accent-2: var(--lime);
+	--accent-3: #83be57;
 	--on-accent: #ffffff;
-	--stage: #e7e4dc;
-	--display: "Fraunces", Georgia, serif;
-	--body: "Inter", system-ui, sans-serif;
-	--radius: 0.55em;
+	--stage: #050a12;
+	--display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--body: "DM Sans", "Avenir Next", Avenir, system-ui, sans-serif;
+	--radius: 0.38em;
 	--ease: cubic-bezier(0.22, 1, 0.36, 1);
-	color-scheme: light;
+	color-scheme: dark;
 }
 
 *,
@@ -63,16 +65,45 @@ body {
 	width: min(100%, calc((100svh - 96px) * 16 / 9));
 	aspect-ratio: 16 / 9;
 	overflow: hidden;
-	background: var(--bg);
+	background:
+		radial-gradient(ellipse at 86% 8%, #61a83f16, transparent 32%),
+		linear-gradient(135deg, #f8f8f5, #edeee8 72%);
 	color: var(--ink);
 	border-radius: 14px;
-	box-shadow: 0 30px 60px -40px #0006, 0 0 0 1px var(--line);
+	box-shadow: 0 30px 60px -35px #28358355, 0 0 0 1px #28358316;
 	font-size: min(1.6cqw, calc((100svh - 96px) * 16 / 9 / 62.5));
 	line-height: 1.4;
 	padding: 3.2em 3.6em 2.6em;
 	display: flex;
 	flex-direction: column;
 	gap: 1.2em;
+}
+
+.slide::before,
+.slide::after {
+	content: "";
+	position: absolute;
+	pointer-events: none;
+}
+
+.slide::before {
+	inset: 0;
+	z-index: 0;
+	background:
+	linear-gradient(90deg, #28358308 1px, transparent 1px),
+	linear-gradient(#28358308 1px, transparent 1px);
+	background-size: 4.5em 4.5em;
+	mask-image: linear-gradient(135deg, transparent 24%, #000 100%);
+}
+
+.slide::after {
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 4px;
+	z-index: 2;
+	background: linear-gradient(90deg, var(--navy) 0%, var(--teal) 55%, var(--lime) 100%);
+	opacity: 1;
 }
 
 .slide[hidden] {
@@ -98,11 +129,11 @@ body {
 }
 
 .slide.dark {
-	--bg: var(--ink);
-	--ink: #f5f4ef;
-	--muted: #c8cad4;
-	--line: #ffffff22;
-	--surface: #ffffff0d;
+	--bg: #283583;
+	--ink: #e7f0ff;
+	--muted: #c9d0de;
+	--line: #ffffff33;
+	--surface: #ffffff12;
 	background: var(--slide-bg, var(--bg));
 	color: var(--ink);
 }
@@ -226,13 +257,19 @@ p {
 }
 
 .card {
-	background: var(--surface);
+	background: linear-gradient(135deg, #ffffff, #f5f6f1 76%);
 	border: 1px solid var(--line);
 	border-radius: var(--radius);
 	padding: 1.1em 1.2em;
 	display: flex;
 	flex-direction: column;
 	gap: 0.45em;
+	box-shadow: inset 0 1px 0 #ffffff, 0 0.9em 2em -1.6em #28358322;
+}
+
+.dark .card {
+	background: linear-gradient(135deg, #ffffff12, #ffffff08);
+	box-shadow: inset 0 1px 0 #ffffff12;
 }
 
 .card p {
@@ -620,7 +657,7 @@ p {
 	gap: 10px;
 	padding: 0 clamp(8px, 2vw, 28px) 12px;
 	font: 500 13px/1 var(--body);
-	color: #3c3f4a;
+	color: #aabbd2;
 	transition: opacity 400ms;
 }
 
@@ -629,11 +666,18 @@ p {
 	min-width: 44px;
 	height: 40px;
 	padding: 0 14px;
-	border-radius: 999px;
-	border: 1px solid #0000001f;
-	background: #ffffffcc;
+	border-radius: 0.35em;
+	border: 1px solid #83aee044;
+	background: linear-gradient(135deg, #142944, #0d1a2b);
 	color: inherit;
 	cursor: pointer;
+	transition: border-color 180ms ease, box-shadow 180ms ease, color 180ms ease;
+}
+
+.deck-bar button:hover:not(:disabled) {
+	border-color: var(--accent-2);
+	color: #e8fff5;
+	box-shadow: 0 0 1.2em #55dda92b;
 }
 
 .deck-bar button:focus-visible {
@@ -650,7 +694,7 @@ p {
 	flex: 1;
 	height: 3px;
 	border-radius: 3px;
-	background: #00000014;
+	background: #8db4e529;
 	overflow: hidden;
 }
 
@@ -658,7 +702,7 @@ p {
 	display: block;
 	height: 100%;
 	width: var(--p, 0%);
-	background: var(--accent);
+	background: linear-gradient(90deg, var(--accent), var(--accent-2));
 	transition: width 400ms var(--ease);
 }
 
@@ -677,8 +721,9 @@ p {
 	overflow: auto;
 	padding: 16px 18px;
 	border-radius: 14px;
-	background: #14161ff2;
-	color: #f2f2f2;
+	background: #0d1a2bf5;
+	color: #e7f0ff;
+	border: 1px solid #83aee044;
 	font: 15px/1.5 var(--body);
 	box-shadow: 0 20px 50px -20px #000a;
 	z-index: 10;
@@ -812,6 +857,10 @@ body.is-fullscreen.show-bar .deck-bar {
 		display: none !important;
 	}
 
+	canvas[data-motif] {
+		display: none !important;
+	}
+
 	.deck {
 		display: block;
 		padding: 0;
@@ -902,11 +951,11 @@ body.is-fullscreen.show-bar .deck-bar {
 }
 
 .page .section.dark {
-	--ink: #f5f4ef;
-	--muted: #c8cad4;
-	--line: #ffffff22;
-	--surface: #ffffff0d;
-	background: var(--slide-bg, #14161f);
+	--ink: #e7f0ff;
+	--muted: #a7bad4;
+	--line: #8db4e53d;
+	--surface: #12243b;
+	background: var(--slide-bg, #0b1525);
 	color: var(--ink);
 }
 
@@ -1218,21 +1267,114 @@ pre.code .code-hl.is-past {
 </style>
 <style>
 :root {
-	--bg: #f3f4f8;
-	--ink: #0f1530;
-	--accent: #283583;
-	--accent-2: #3f8f2f;
-	--accent-3: #e0743a;
-	--stage: #e3e6ef;
-	--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
-	--font-body: "Inter", system-ui, sans-serif;
-	--ok: #3f8f2f;
-	--part: #c98a12;
-	--open: #c8452b;
+	--bg: #f0f0ed;
+	--ink: #252d4f;
+	--accent: #2f6b57;
+	--accent-2: #61a83f;
+	--accent-3: #83be57;
+	--stage: #050a12;
+	--font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+	--font-body: "DM Sans", "Avenir Next", Avenir, system-ui, sans-serif;
+	--ok: #61a83f;
+	--part: #83be57;
+	--open: #4e65a8;
 }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
-.dark { --ink: #eef1f7; }
-.navy { --slide-bg: linear-gradient(135deg, #0c1238 0%, #1d2a6b 70%, #23407a 100%); }
+.dark { --ink: #f7f8f5; }
+.navy { --slide-bg: linear-gradient(122deg, #283583 10%, #304575 47%, #3c674e 77%, #3c6428 100%); }
+.slide { transition: background 600ms cubic-bezier(.22,1,.36,1); }
+.head h2 { max-width: 24em; }
+.kicker { color: var(--lime-dark); }
+.dark .kicker { color: #cfe8be; }
+.stat b { color: var(--navy); }
+.dark .stat b { color: #ffffff; }
+.grid-2 > .card:nth-of-type(1),
+.grid-3 > .card:nth-of-type(1) { border-top: 3px solid var(--navy); }
+.grid-2 > .card:nth-of-type(2),
+.grid-3 > .card:nth-of-type(2) { border-top: 3px solid var(--teal); }
+.grid-3 > .card:nth-of-type(3) { border-top: 3px solid var(--lime); }
+.footer {
+	left: 3.6em;
+	right: 3.6em;
+	bottom: 1.05em;
+	border-top: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+	padding-top: .55em;
+}
+.threat-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: .85em;
+}
+.threat {
+	position: relative;
+	min-height: 5.6em;
+	border: 1px solid var(--line);
+	border-radius: .38em;
+	background: #fff;
+	padding: .75em .9em;
+	box-shadow: 0 .8em 1.8em -1.6em #28358355;
+}
+.threat b {
+	display: block;
+	font-size: .58em;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--lime-dark);
+}
+.threat strong {
+	display: block;
+	margin-top: .18em;
+	font-family: var(--font-display);
+	font-size: 1.3em;
+	line-height: 1.05;
+}
+.threat p { margin-top: .28em; font-size: .72em; color: var(--muted); }
+.threat::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: .22em;
+	border-radius: .38em 0 0 .38em;
+	background: var(--stripe, var(--navy));
+}
+.threat:nth-child(2), .threat:nth-child(5), .threat:nth-child(8) { --stripe: var(--teal); }
+.threat:nth-child(3), .threat:nth-child(6), .threat:nth-child(9) { --stripe: var(--lime); }
+.threat-wrap { display: grid; grid-template-columns: 1.15fr .85fr; gap: 1.5em; align-items: stretch; }
+.threat-summary {
+	border-left: 4px solid var(--lime);
+	padding: .35em 0 .35em 1em;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+.threat-summary strong { font-family: var(--font-display); font-size: 2.3em; line-height: 1; color: var(--navy); }
+.threat-summary p { margin-top: .5em; color: var(--muted); }
+.diagram { width: 100%; height: 100%; min-height: 0; }
+.diagram svg { width: 100%; height: 100%; display: block; }
+.diagram text { font-family: var(--body); }
+.brand-lockup {
+	display: inline-flex;
+	align-items: center;
+	gap: .75em;
+	width: fit-content;
+	margin-bottom: .6em;
+}
+.brand-lockup img {
+	display: block;
+	width: 6.4em;
+	height: auto;
+}
+.brand-lockup span {
+	font-size: .55em;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: #f7f8f5;
+	border-left: 1px solid #ffffff80;
+	padding-left: 1.35em;
+}
 .pr { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: .74em; opacity: .7; letter-spacing: 0; display: block; margin-top: .5em; }
 .stat b { font-family: var(--font-display); }
 
@@ -1240,17 +1382,17 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 .lanes { display: grid; gap: 1.6em; }
 .lane h3 { font-size: .85em; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-3); margin: 0 0 .45em; }
 .chain { display: flex; align-items: stretch; gap: .35em; flex-wrap: nowrap; }
-.chain > div { background: #fff; border-radius: .45em; padding: .55em .7em; font-size: .92em; flex: 1; border-top: .22em solid var(--accent); }
+.chain > div { background: linear-gradient(135deg, #ffffff, #f5f6f1); color: var(--ink); border: 1px solid var(--line); border-top: .22em solid var(--accent); border-radius: .35em; padding: .55em .7em; font-size: .92em; flex: 1; box-shadow: inset 0 1px 0 #ffffff, 0 0.8em 1.8em -1.5em #28358333; }
 .chain > div.sec { border-top-color: var(--accent-2); }
 .chain > div.gate { border-top-color: var(--accent-3); }
 .chain > em { align-self: center; font-style: normal; opacity: .45; font-size: .9em; }
 @media (max-aspect-ratio: 1/1) { .chain { flex-wrap: wrap; } .chain > em { display: none; } .chain > div { flex: 1 1 28%; } }
 .chain small { display: block; opacity: .65; font-size: .85em; margin-top: .2em; }
 
-.vid { position: relative; background: #0c1238; border-radius: .6em; overflow: hidden; aspect-ratio: 16/9; display: grid; place-items: center; }
+.vid { position: relative; background: #0b1525; border: 1px solid var(--line); border-radius: .4em; overflow: hidden; aspect-ratio: 16/9; display: grid; place-items: center; }
 .vid video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .vid .empty { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #eef1f7; padding: 1em; }
-.vid .empty label { display: inline-block; margin-top: .6em; padding: .45em .9em; border-radius: 2em; background: #a5f282; color: #0c1238; font-weight: 650; cursor: pointer; font-size: .8em; }
+.vid .empty label { display: inline-block; margin-top: .6em; padding: .45em .9em; border-radius: .35em; background: var(--accent-2); color: #071525; font-weight: 650; cursor: pointer; font-size: .8em; }
 .vid .empty input { display: none; }
 .vid.has .empty { display: none; }
 .vid:not(.has) video { visibility: hidden; }
@@ -1266,8 +1408,12 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 <main class="deck">
 
 <section class="slide dark navy" data-title="Cover">
-	<canvas data-motif="lattice" data-colors="#a5f282,#7be0c3,#9cc2ff" data-base="#ffffff" data-opacity="0.42"></canvas>
+	<canvas data-motif="lattice" data-colors="#61a83f,#9bd77a,#ffffff" data-base="#dce8e2" data-opacity="0.44"></canvas>
 	<div class="body bottom">
+		<div class="brand-lockup" data-enter="left">
+			<img src="kainos-logo-white.png" alt="Kainos">
+			<span>Technologist Academy</span>
+		</div>
 		<p class="kicker" data-enter>Team Star Elephant · Security sprint</p>
 		<h1 data-enter>Locking down SED Shed</h1>
 		<p class="lead" data-enter>What we shipped across the frontend and backend, 7 to 15 December 2026</p>
@@ -1276,7 +1422,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="In numbers">
-	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#283583,#3f8f2f,#e0743a" data-opacity="0.22"></canvas>
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>01 / The week</p>
 		<h2 data-enter>Nine days, one goal: every threat in our model gets a fix in code.</h2>
@@ -1292,23 +1438,93 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Threat model">
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>02 / Threat model</p>
+		<h2 data-enter>Nine threat patterns. One shared definition of done.</h2>
 	</div>
-	<div class="body"></div>
-	<aside class="notes"><p>Threat model goes here.</p></aside>
+	<div class="body">
+		<div class="threat-wrap">
+			<div class="threat-grid">
+				<div class="threat" data-step="1"><b>S 1</b><strong>Spoofing</strong><p>Identity</p></div>
+				<div class="threat" data-step="1"><b>T 1</b><strong>Tampering</strong><p>Input</p></div>
+				<div class="threat" data-step="1"><b>R 1</b><strong>Repudiation</strong><p>Audit trail</p></div>
+				<div class="threat" data-step="2"><b>I 1</b><strong>Disclosure</strong><p>Secrets</p></div>
+				<div class="threat" data-step="2"><b>I 2</b><strong>Disclosure</strong><p>Customer data</p></div>
+				<div class="threat" data-step="2"><b>D 1</b><strong>Denial</strong><p>Availability</p></div>
+				<div class="threat" data-step="3"><b>E 1</b><strong>Escalation</strong><p>CSRF</p></div>
+				<div class="threat" data-step="3"><b>E 2</b><strong>Escalation</strong><p>Object ownership</p></div>
+				<div class="threat" data-step="3"><b>E 3</b><strong>Escalation</strong><p>Admin access</p></div>
+			</div>
+			<div class="threat-summary" data-step="2">
+				<strong>Fix in code</strong>
+				<p>Every threat has an owner, an implementation and a verification route.</p>
+			</div>
+		</div>
+	</div>
+	<aside class="notes"><p>Start with the threat model as the source of truth. We grouped the nine risks using STRIDE: identity and account attacks, untrusted input, auditability, disclosure, denial of service and privilege escalation. Each row is an engineering ticket with an implementation and a test, not a one-off checklist.</p></aside>
 </section>
 
 <section class="slide" data-title="Threat diagram">
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>03 / Threat diagram</p>
+		<h2 data-enter>Trust boundaries now have deliberate gates.</h2>
 	</div>
-	<div class="body"></div>
-	<aside class="notes"><p>Threat diagram goes here.</p></aside>
+	<div class="body">
+		<div class="diagram" data-enter="fade" data-draw>
+			<svg viewBox="0 0 920 390" role="img" aria-label="SED Shed security flow from browser through API and data">
+				<defs>
+					<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+						<path d="M0,0 L8,4 L0,8 Z" fill="#61a83f"></path>
+					</marker>
+				</defs>
+				<g fill="#ffffff" stroke="#283583" stroke-width="2">
+					<rect x="35" y="118" width="170" height="130" rx="12"></rect>
+					<rect x="315" y="118" width="170" height="130" rx="12"></rect>
+					<rect x="595" y="118" width="170" height="130" rx="12"></rect>
+					<rect x="595" y="295" width="170" height="70" rx="12"></rect>
+				</g>
+				<g fill="#252d4f" font-size="20" font-weight="700" text-anchor="middle">
+					<text x="120" y="174">Browser</text>
+					<text x="400" y="174">API</text>
+					<text x="680" y="174">Azure</text>
+					<text x="680" y="338">PostgreSQL</text>
+				</g>
+				<g fill="#575d6b" font-size="15" text-anchor="middle">
+					<text x="120" y="205">Headers · cache</text>
+					<text x="400" y="205">Validate · authorize</text>
+					<text x="680" y="205">Identity · secrets</text>
+					<text x="680" y="358">Owned data</text>
+				</g>
+				<g fill="none" stroke="#61a83f" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)">
+					<path d="M205 183 C250 183 270 183 315 183"></path>
+					<path d="M485 183 C530 183 550 183 595 183"></path>
+					<path d="M680 248 C680 265 680 278 680 295"></path>
+				</g>
+				<g fill="#f0f0ed" stroke="#2f6b57" stroke-width="2">
+					<circle cx="260" cy="183" r="30"></circle>
+					<circle cx="540" cy="183" r="30"></circle>
+					<circle cx="680" cy="270" r="30"></circle>
+				</g>
+				<g fill="#2f6b57" font-size="14" font-weight="700" text-anchor="middle">
+					<text x="260" y="188">HEADER</text>
+					<text x="540" y="188">VALIDATE</text>
+					<text x="680" y="275">SCOPE</text>
+				</g>
+				<g fill="#3c6428" font-size="14" text-anchor="middle">
+					<text x="260" y="232">Trust boundary 1</text>
+					<text x="540" y="232">Trust boundary 2</text>
+					<text x="680" y="388">Least privilege</text>
+				</g>
+			</svg>
+		</div>
+	</div>
+	<aside class="notes"><p>The important shift is not a single firewall: it's an explicit set of trust boundaries. The browser protects itself and validates the transport. The API rejects malformed input, limits requests and verifies ownership. Azure limits workload identity and secret access. PostgreSQL receives only an authorized, bounded request. Point to the gates rather than reading every label.</p></aside>
 </section>
 
 <section class="slide" data-title="Browser">
-	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#283583,#3f8f2f,#e0743a" data-opacity="0.22"></canvas>
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>04 / In the browser</p>
 		<h2 data-enter>Every page ships with security headers.</h2>
@@ -1325,6 +1541,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Requests">
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>05 / Between frontend and backend</p>
 		<h2 data-enter>Bad input is rejected before it gets near the database.</h2>
@@ -1346,7 +1563,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Accounts">
-	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#283583,#3f8f2f,#e0743a" data-opacity="0.22"></canvas>
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>06 / Accounts and access</p>
 		<h2 data-enter>Harder to break in, and your data stays yours.</h2>
@@ -1362,6 +1579,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Cloud">
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>07 / Secrets and audit</p>
 		<h2 data-enter>We locked down identities. Azure pushed back.</h2>
@@ -1377,7 +1595,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Pipeline">
-	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#283583,#3f8f2f,#e0743a" data-opacity="0.2"></canvas>
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>08 / Pipeline</p>
 		<h2 data-enter>Scans on every PR, and after every deploy.</h2>
@@ -1427,7 +1645,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="AI usage">
-	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#283583,#3f8f2f,#e0743a" data-opacity="0.22"></canvas>
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>10 / How we used AI</p>
 		<h2 data-enter>Copilot helped. A person merged every line.</h2>
@@ -1444,6 +1662,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide" data-title="Still open">
+	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>11 / Honest gaps</p>
 		<h2 data-enter>What's still open, and why.</h2>
@@ -1462,8 +1681,12 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </section>
 
 <section class="slide dark navy" data-title="Close">
-	<canvas data-motif="lattice" data-colors="#a5f282,#7be0c3,#9cc2ff" data-base="#ffffff" data-opacity="0.42"></canvas>
+	<canvas data-motif="lattice" data-colors="#61a83f,#9bd77a,#ffffff" data-base="#dce8e2" data-opacity="0.44"></canvas>
 	<div class="body bottom">
+		<div class="brand-lockup" data-enter="left">
+			<img src="kainos-logo-white.png" alt="Kainos">
+			<span>Technologist Academy</span>
+		</div>
 		<h1 data-enter="scale">Thank you.</h1>
 		<p class="lead" data-enter>Questions?</p>
 		<p class="small" data-enter>Daire2007 · rosemary-aby · KORourke08 · adownie94</p>
@@ -1487,7 +1710,9 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 </script>
 <script>
 (() => {
-	const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+	const printMedia = matchMedia("print");
+	let reduced = motionPreference.matches;
 	const finePointer = matchMedia("(pointer: fine)").matches;
 	const deck = document.querySelector(".deck");
 	const pageMode = !deck;
@@ -1795,81 +2020,94 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			const s = A.R * 0.072;
 			const n = Math.ceil((A.R * 1.1) / (s * 1.5));
 			const cells = [];
+			const sources = m.place === "corner"
+				? [[-4, 3], [-7, 6], [-1, 4]]
+				: [[-4, -2], [3, -5], [-3, 5], [5, 1]];
 			for (let q = -n; q <= n; q++) {
 				for (let r = -n; r <= n; r++) {
 					const x = s * Math.sqrt(3) * (q + r / 2);
 					const y = s * 1.5 * r;
 					const d = Math.hypot(x, y);
 					if (d > A.R * 1.08) continue;
-					cells.push({ x: A.cx + x, y: A.cy + y, d, flip: 0, glow: 0, node: (((q * 7 + r * 13) % 5) + 5) % 5 === 0, ci: (((q - r) % 3) + 3) % 3 });
+					cells.push({
+						x: A.cx + x, y: A.cy + y, d,
+						node: (((q * 7 + r * 13) % 5) + 5) % 5 === 0,
+						ci: (((q - r) % 3) + 3) % 3,
+						distances: sources.map(([sq, sr]) => Math.max(Math.abs(q - sq), Math.abs(r - sr), Math.abs(q + r - sq - sr))),
+					});
 				}
 			}
-			return { A, s, cells, lastAuto: -10 };
+			const visibleCells = cells.filter((cell) =>
+				cell.x > -s && cell.x < m.w + s && cell.y > -s && cell.y < m.h + s
+			);
+			const rgb = (hex) => {
+				let value = hex.trim().replace("#", "");
+				if (value.length === 3) value = value.split("").map((part) => part + part).join("");
+				const number = parseInt(value.slice(0, 6), 16);
+				return [(number >> 16) & 255, (number >> 8) & 255, number & 255];
+			};
+			return { A, s, visibleCells, sources, baseColor: rgb(m.base), colors: m.colors.map(rgb) };
 		},
 		draw(m, t) {
-			const st = m.st;
-			const { A, s, cells } = st;
+			const { A, s, visibleCells, sources, baseColor, colors } = m.st;
 			const c = m.ctx;
 			const e = t - m.t0;
-			if (!m.has && t - st.lastAuto > 4.5 && e > 1.5) {
-				m.ripples.push({ x: A.cx, y: A.cy, t });
-				st.lastAuto = t;
-			}
-			m.ripples = m.ripples.filter((r) => t - r.t < 3);
-			const sig2 = 2 * (A.R * 0.2) ** 2;
-			const band2 = 2 * (s * 1.3) ** 2;
-			const hot = [];
+			const corner = m.place === "corner";
+			const staticFrame = reduced || printMedia.matches;
+			const maxAlpha = corner ? 0.34 : 0.9;
+			const baseAlpha = corner ? 0.085 : 0.2;
+			const pointerRadius = 2 * (A.R * 0.18) ** 2;
+			m.ripples = m.ripples.filter((r) => t - r.t < 2.8);
+			const period = 6.5;
+			const age = e % period;
+			const source = Math.floor(e / period) % sources.length;
+			const waveRadius = age * 2.7;
+			const strength = clamp((period - age) / 1.8);
+
 			c.lineJoin = "round";
-			for (const cell of cells) {
-				const app = ease((e - (cell.d / A.R) * 0.9) / 0.55);
+			for (const cell of visibleCells) {
+				const app = staticFrame ? 1 : ease((e - (cell.d / A.R) * 0.65) / 0.7);
 				if (app <= 0) continue;
-				const p = m.a * Math.exp(-((cell.x - m.px) ** 2 + (cell.y - m.py) ** 2) / sig2);
-				let rip = 0;
+				const pointer = m.a * Math.exp(-((cell.x - m.px) ** 2 + (cell.y - m.py) ** 2) / pointerRadius);
+				const distance = (cell.distances[source] - waveRadius) / 1.5;
+				const wave = Math.exp(-(distance * distance)) * strength;
+				let ripple = 0;
 				for (const r of m.ripples) {
 					const age = t - r.t;
-					const dd = Math.hypot(cell.x - r.x, cell.y - r.y) - age * A.R * 0.85;
-					rip = Math.max(rip, Math.exp(-(dd * dd) / band2) * (1 - age / 3));
+					const distance = Math.hypot(cell.x - r.x, cell.y - r.y) - age * A.R * 0.65;
+					ripple = Math.max(ripple, Math.exp(-(distance * distance) / (2 * (s * 1.3) ** 2)) * (1 - age / 2.8));
 				}
-				cell.flip += (p - cell.flip) * 0.1;
-				cell.glow = Math.max(cell.glow * 0.9, rip, audio.beat * (cell.node ? 0.8 : 0));
-				const fold = app * (1 - 0.88 * cell.flip);
-				const lit = Math.max(cell.glow, cell.flip);
-				const fade = 1 - cell.d / (A.R * 1.1);
-				const alpha = m.op * (0.3 + 0.7 * fade) * app + lit * 0.6;
-				const col = lit > 0.12 ? m.colors[cell.ci % m.colors.length] : m.base;
+				const breath = staticFrame ? 0 : (1 + Math.sin(e * 1.1 - cell.d / A.R * 3)) * 0.04;
+				const lit = staticFrame ? 0 : Math.max(wave * 0.42, ripple * 0.4, pointer * 0.25, breath);
+				const fade = clamp(1 - cell.d / (A.R * 1.18));
+				const edge = corner ? clamp((1.08 - cell.d / A.R) / 0.3) : 1;
+				const edgeFade = edge * edge * (3 - 2 * edge);
+				const base = corner ? baseAlpha * (0.75 + 0.25 * fade) : baseAlpha * (0.35 + 0.65 * fade);
+				const alpha = Math.min(corner ? 0.18 : maxAlpha, (base + lit * (corner ? 0.21 : 0.65)) * app * edgeFade);
+				const target = colors[cell.ci % colors.length];
+				const mix = clamp((corner ? 0.15 : 0) + lit / 0.3);
+				const col = baseColor.map((channel, i) => Math.round(channel + (target[i] - channel) * mix)).join(",");
+				const radius = corner ? s : s * (0.92 + lit * 0.025);
 				c.beginPath();
 				for (let k = 0; k < 6; k++) {
 					const a = (k / 6) * TAU + Math.PI / 6;
-					const x = cell.x + Math.cos(a) * s * 0.92;
-					const y = cell.y + Math.sin(a) * s * 0.92 * fold;
+					const x = cell.x + Math.cos(a) * radius;
+					const y = cell.y + Math.sin(a) * radius;
 					if (k) c.lineTo(x, y);
 					else c.moveTo(x, y);
 				}
 				c.closePath();
-				c.strokeStyle = rgba(col, alpha);
-				c.lineWidth = 1 + lit;
+				c.strokeStyle = `rgba(${col},${alpha})`;
+				c.lineWidth = (corner ? 1 : 0.8) + lit * (corner ? 0.5 : 1.1);
 				c.stroke();
-				if (lit > 0.3) {
-					c.fillStyle = rgba(col, lit * 0.12);
-					c.fill();
-				}
+				c.fillStyle = `rgba(${col},${lit * 0.08 * edgeFade})`;
+				c.fill();
 				if (cell.node && app > 0.9) {
 					c.beginPath();
-					c.arc(cell.x, cell.y, s * (0.1 + cell.glow * 0.14), 0, TAU);
-					c.fillStyle = rgba(lit > 0.12 ? col : m.base, Math.min(1, alpha * 1.4));
+					c.arc(cell.x, cell.y, s * ((corner ? 0.1 : 0.07) + lit * 0.1), 0, TAU);
+					c.fillStyle = `rgba(${col},${Math.min(maxAlpha, alpha * (corner ? 1.6 : 1.2))})`;
 					c.fill();
 				}
-				if (cell.flip > 0.45) hot.push(cell);
-			}
-			if (hot.length && m.a > 0.1) {
-				c.beginPath();
-				for (const h of hot.slice(0, 14)) {
-					c.moveTo(m.px, m.py);
-					c.lineTo(h.x, h.y);
-				}
-				c.strokeStyle = rgba(m.colors[0], 0.18 * m.a);
-				c.lineWidth = 1;
-				c.stroke();
 			}
 		},
 	};
@@ -2266,13 +2504,14 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			if (!def) continue;
 			cv.classList.add("bg");
 			cv.setAttribute("aria-hidden", "true");
-			const m = { cv, ctx: cv.getContext("2d"), def, place: cv.dataset.place || "right", colors: (cv.dataset.colors || "#6ee7c8,#7aa2ff,#ffb86b").split(","), base: cv.dataset.base || "#ffffff", op: Number(cv.dataset.opacity || 0.35), w: 0, h: 0, dpr: 1, st: null, A: null, visible: false, t0: performance.now() / 1000, px: -9999, py: -9999, tx: -9999, ty: -9999, a: 0, ta: 0, speed: 0, lx: 0, ly: 0, has: false, ripples: [], audio, util: { rgba, ease, clamp, rng, TAU } };
+			const m = { cv, ctx: cv.getContext("2d"), def, place: cv.dataset.place || "right", colors: (cv.dataset.colors || "#55dda9,#69a8ff,#a2ef83").split(","), base: cv.dataset.base || "#dcecff", op: Number(cv.dataset.opacity || 0.35), w: 0, h: 0, dpr: 1, st: null, A: null, visible: false, t0: performance.now() / 1000, px: -9999, py: -9999, tx: -9999, ty: -9999, a: 0, ta: 0, speed: 0, lx: 0, ly: 0, has: false, ripples: [], audio, util: { rgba, ease, clamp, rng, TAU } };
 			motifs.push(m);
 			new ResizeObserver(() => sizeMotif(m)).observe(cv);
 		}
 		document.addEventListener(
 			"pointermove",
 			(e) => {
+				if (reduced || printMedia.matches) return;
 				for (const m of motifs) {
 					if (!m.visible) continue;
 					const b = m.cv.getBoundingClientRect();
@@ -2284,7 +2523,15 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 					}
 					const x = e.clientX - b.left;
 					const y = e.clientY - b.top;
-					if (m.has) m.speed = Math.min(80, m.speed + Math.hypot(x - m.lx, y - m.ly) * 0.5);
+					if (m.has) {
+						const distance = Math.hypot(x - m.lx, y - m.ly);
+						m.speed = Math.min(80, m.speed + distance * 0.5);
+						const now = performance.now() / 1000;
+						if (m.cv.dataset.motif === "lattice" && distance > 8 && now - (m.lastPulse || 0) > 0.8) {
+							m.ripples.push({ x, y, t: now });
+							m.lastPulse = now;
+						}
+					}
 					if (m.px < -999) {
 						m.px = x;
 						m.py = y;
@@ -2300,6 +2547,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			{ passive: true },
 		);
 		document.addEventListener("pointerdown", (e) => {
+			if (reduced || printMedia.matches) return;
 			if (e.target.closest && e.target.closest("button, a, input, video, audio, .compare, .reveal-card, .deck-bar")) return;
 			for (const m of motifs) {
 				if (!m.visible) continue;
@@ -2313,20 +2561,32 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 	}
 
 	let lastFrame = performance.now();
+	let motifFrame = 0;
+	function scheduleMotifs() {
+		if (!motifFrame && !reduced && !printMedia.matches && !document.hidden && motifs.some((m) => m.visible)) {
+			lastFrame = performance.now();
+			motifFrame = requestAnimationFrame(loop);
+		}
+	}
+
 	function loop(now) {
+		motifFrame = 0;
+		if (reduced || printMedia.matches || document.hidden || !motifs.some((m) => m.visible)) return;
 		const dt = Math.min(0.05, (now - lastFrame) / 1000);
 		lastFrame = now;
 		readAudio(now);
 		const t = now / 1000;
 		for (const m of motifs) {
 			if (!m.visible || !m.st || reduced) continue;
-			m.px += (m.tx - m.px) * 0.12;
-			m.py += (m.ty - m.py) * 0.12;
-			m.a += (m.ta - m.a) * 0.07;
+			const pointerEase = 1 - Math.exp(-8 * dt);
+			const presenceEase = 1 - Math.exp(-5 * dt);
+			m.px += (m.tx - m.px) * pointerEase;
+			m.py += (m.ty - m.py) * pointerEase;
+			m.a += (m.ta - m.a) * presenceEase;
 			m.speed *= 0.9;
 			drawMotif(m, t, dt);
 		}
-		requestAnimationFrame(loop);
+		motifFrame = requestAnimationFrame(loop);
 	}
 
 	function showMotifs(root, on) {
@@ -2339,11 +2599,31 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 					m.ctx.setTransform(1, 0, 0, 1, 0, 0);
 					m.ctx.clearRect(0, 0, m.cv.width, m.cv.height);
 				}
-				if (!m.st) requestAnimationFrame(() => sizeMotif(m));
 			}
 			m.visible = on;
+			if (on && !m.st) sizeMotif(m);
+			else if (on && reduced) drawMotif(m, m.t0 + 12, 0);
 		}
+		if (!motifs.some((m) => m.visible) && motifFrame) {
+			cancelAnimationFrame(motifFrame);
+			motifFrame = 0;
+		}
+		scheduleMotifs();
 	}
+
+	motionPreference.addEventListener("change", (event) => {
+		reduced = event.matches;
+		if (reduced && motifFrame) {
+			cancelAnimationFrame(motifFrame);
+			motifFrame = 0;
+		}
+		for (const m of motifs) {
+			if (m.visible && reduced) drawMotif(m, m.t0 + 12, 0);
+		}
+		scheduleMotifs();
+	});
+	document.addEventListener("visibilitychange", scheduleMotifs);
+	printMedia.addEventListener("change", scheduleMotifs);
 
 	const shapes = {
 		sweep: {
@@ -2396,7 +2676,7 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			const shape = shapes[svg.dataset.ribbons] || shapes.sweep;
 			const count = Number(svg.dataset.strands || 18);
 			const base = svg.dataset.base || "#ffffff";
-			const chord = (svg.dataset.colors || "#a5f282,#7be0c3,#9cc2ff,#ffd3a8").split(",");
+			const chord = (svg.dataset.colors || "#55dda9,#67d7c3,#69a8ff,#a2ef83").split(",");
 			const opMin = Number(svg.dataset.opacity || 0.1);
 			svg.setAttribute("viewBox", "0 0 1600 900");
 			svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
@@ -2626,7 +2906,6 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 	buildRibbons();
 	buildMotifs();
 	wireAudio();
-	requestAnimationFrame(loop);
 	wireTilt();
 	wireSpotlight();
 	wireCompare();
@@ -2718,6 +2997,12 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			const on = i === index;
 			if (s.hidden === on) s.hidden = !on;
 			if (!on && s.classList.contains("is-active")) deactivate(s);
+			if (!s.querySelector(":scope > .footer")) {
+				const footer = document.createElement("div");
+				footer.className = "footer";
+				footer.innerHTML = `<span>SED SHED SECURITY</span><span>${String(i + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}</span>`;
+				s.append(footer);
+			}
 		});
 		const cur = slides[index];
 		for (const el of cur.querySelectorAll("[data-step]")) {
