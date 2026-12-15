@@ -1397,11 +1397,11 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 .vid.has .empty { display: none; }
 .vid:not(.has) video { visibility: hidden; }
 
-.open-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2em 2em; }
-.open-list div { border-left: .22em solid var(--part); padding: .2em 0 .2em .8em; }
+.open-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85em 1.8em; }
+.open-list div { border-left: .22em solid var(--part); padding: .15em 0 .15em .8em; }
 .open-list div.red { border-left-color: var(--open); }
-.open-list h3 { margin: 0; font-size: 1.2em; }
-.open-list p { margin: .2em 0 0; font-size: .9em; opacity: .8; }
+.open-list h3 { margin: 0; font-size: 1.05em; }
+.open-list p { margin: .18em 0 0; font-size: .82em; opacity: .82; }
 
 .threat-table-wrap {
 	width: 100%;
@@ -1502,8 +1502,8 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 			<span>Technologist Academy</span>
 		</div>
 		<p class="kicker" data-enter>Team Star Elephant · Security sprint</p>
-		<h1 data-enter>Locking down SED Shed</h1>
-		<p class="lead" data-enter>What we shipped across the frontend and backend, 7 to 15 December 2026</p>
+		<h1 data-enter>Week 2 Cyber Security Checkpoint</h1>
+		<p class="lead" data-enter>Adam Downie, Rose Aby, Karen O'Rourke, Dáire Litter</p>
 	</div>
 	<aside class="notes"><p>Morning everyone. This is where we've got to on securing SED Shed since Monday of last week. We'll go through the threat model first, then what we actually built against it, then the pipeline, how we used AI, and what's still open. About ten to twelve minutes.</p></aside>
 </section>
@@ -1785,19 +1785,21 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>11 / Honest gaps</p>
-		<h2 data-enter>What's still open, and why.</h2>
+		<h2 data-enter>ASVS assessment: 38 aligned, 7 not aligned, 6 partial.</h2>
 	</div>
 	<div class="body">
 		<div class="open-list">
-			<div class="red" data-step="1"><h3>MFA</h3><p>Deferred, so S1 isn't fully closed.</p></div>
-			<div data-step="1"><h3>CSRF tokens</h3><p>In review, FE #75.</p></div>
-			<div class="red" data-step="2"><h3>Shared identity</h3><p>Needs an admin to grant roles.</p></div>
-			<div data-step="2"><h3>Database sidecar</h3><p>Still a stored superuser password.</p></div>
-			<div data-step="3"><h3>Scans are advisory</h3><p>Trivy and Checkov report, they don't block.</p></div>
-			<div data-step="3"><h3>DDoS protection</h3><p>Not on Container Apps. A WAF is the route.</p></div>
+			<div class="red" data-step="1"><h3>Authenticated password change (6.2.2, 6.2.3)</h3><p>Not implemented yet; only unauthenticated forgot/reset exists.</p></div>
+			<div class="red" data-step="1"><h3>Access JWTs live past logout (7.4.1)</h3><p>Stateless 15-min access tokens remain valid until expiry.</p></div>
+			<div class="red" data-step="2"><h3>Reset token in URL query (14.2.1)</h3><p>64-char secret reset token is sent in GET /reset-password?token=…</p></div>
+			<div class="red" data-step="2"><h3>Client cleanup on logout (14.3.1)</h3><p>No Clear-Site-Data header or client cache/bfcache cleanup.</p></div>
+			<div class="red" data-step="3"><h3>Patch SLAs &amp; 56 fixable CVEs (15.1.1, 15.2.1)</h3><p>No remediation timeframes; advisory Trivy scan; 56 backend CVEs open.</p></div>
+			<div data-step="3"><h3>Session lifecycle edge cases (7.2.4, 7.4.2)</h3><p>Re-login keeps prior refresh cookie; suspending a user doesn't revoke sessions.</p></div>
+			<div data-step="4"><h3>Auth &amp; token hardening (6.2.4, 6.3.2, 9.1.2)</h3><p>39-word offline HIBP fallback; seeded staff hashes/env passwords; legacy verifyToken lacks alg allowlist.</p></div>
+			<div data-step="4"><h3>Authorization documentation (8.1.1)</h3><p>No consolidated matrix of role, resource and data-ownership rules.</p></div>
 		</div>
 	</div>
-	<aside class="notes"><p>Being straight about it. MFA was deferred. CSRF is in review. The identity split needs an admin with role-assignment rights. The PostgreSQL sidecar still uses password auth with a superuser account, and the README has a migration plan to a managed database with a least-privilege user. Trivy and Checkov are advisory for now, which differs from the original ticket. And Azure DDoS Network Protection isn't available for our Container Apps setup, so a WAF in front is the alternative. About a minute.</p></aside>
+	<aside class="notes"><p>Being straight about our OWASP ASVS assessment: 38 controls are aligned, 7 are not aligned, 6 are partial, and 13 are not applicable. The five not-aligned gaps are: no logged-in password change flow (6.2.2, 6.2.3); 15-minute access JWTs stay valid after logout until they expire (7.4.1); the password reset token is passed in the URL query string (14.2.1); logout clears cookies but does not send Clear-Site-Data (14.3.1); and we have no dependency remediation SLAs yet, with 56 fixable HIGH/CRITICAL CVEs still open in the backend image while Trivy runs in advisory mode (15.1.1, 15.2.1). The partial controls cover session revocation on re-login and user suspension (7.2.4, 7.4.2), auth and token hardening like the 39-entry offline breached-password list, seeded staff credentials, and a legacy verifyToken missing an algorithm allowlist (6.2.4, 6.3.2, 9.1.2), plus no consolidated authorization matrix (8.1.1). About a minute.</p></aside>
 </section>
 
 <section class="slide dark navy" data-title="Close">
@@ -1809,7 +1811,6 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 		</div>
 		<h1 data-enter="scale">Thank you.</h1>
 		<p class="lead" data-enter>Questions?</p>
-		<p class="small" data-enter>Daire2007 · rosemary-aby · KORourke08 · adownie94</p>
 	</div>
 	<aside class="notes"><p>Thanks. Happy to take questions, or to open any of the PRs.</p></aside>
 </section>
