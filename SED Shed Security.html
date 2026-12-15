@@ -1402,6 +1402,93 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 .open-list div.red { border-left-color: var(--open); }
 .open-list h3 { margin: 0; font-size: 1.2em; }
 .open-list p { margin: .2em 0 0; font-size: .9em; opacity: .8; }
+
+.threat-table-wrap {
+	width: 100%;
+	min-height: 0;
+	overflow: auto;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	box-shadow: 0 0.8em 1.8em -1.6em #28358355;
+}
+.threat-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.56em;
+	line-height: 1.28;
+	text-align: left;
+}
+.threat-table thead th {
+	background: var(--navy);
+	color: #ffffff;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	font-size: 0.9em;
+	padding: 0.65em 0.7em;
+	white-space: nowrap;
+}
+.threat-table tbody td {
+	padding: 0.5em 0.7em;
+	border-top: 1px solid var(--line);
+	vertical-align: top;
+	color: var(--ink);
+}
+.threat-table tbody tr:nth-child(even) td {
+	background: #f8f8f6;
+}
+.threat-table .col-id {
+	font-weight: 700;
+	color: var(--navy);
+	white-space: nowrap;
+	width: 4%;
+}
+.threat-table .col-stride { width: 12%; font-weight: 600; }
+.threat-table .col-el { width: 15%; }
+.threat-table .col-threat { width: 22%; }
+.threat-table .col-risk { width: 7%; white-space: nowrap; }
+.threat-table .col-mit { width: 28%; }
+.threat-table .col-status { width: 12%; }
+.threat-table .pill {
+	display: inline-block;
+	padding: 0.18em 0.55em;
+	border-radius: 999px;
+	font-weight: 700;
+	font-size: 0.92em;
+	line-height: 1.25;
+	white-space: nowrap;
+}
+.threat-table .pill-high { background: #fde8e8; color: #9b1c1c; }
+.threat-table .pill-med { background: #fef3c7; color: #92400e; }
+.threat-table .pill-fixed { background: #e8f5e9; color: var(--lime-dark); }
+.threat-table .pill-part { background: #fef3c7; color: #92400e; }
+.threat-table .status-note {
+	display: block;
+	margin-top: 0.25em;
+	font-size: 0.85em;
+	color: var(--muted);
+}
+.threat-table ul {
+	margin: 0;
+	padding-left: 1.1em;
+}
+.threat-table li + li {
+	margin-top: 0.2em;
+}
+.media.fit {
+	width: auto;
+	max-width: 100%;
+	height: 100%;
+	aspect-ratio: 1451 / 768;
+	align-self: center;
+	background: transparent;
+}
+.media.fit img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
 </style>
 </head>
 <body>
@@ -1441,86 +1528,119 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.01em; }
 	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
 		<p class="kicker" data-enter>02 / Threat model</p>
-		<h2 data-enter>Nine threat patterns. One shared definition of done.</h2>
 	</div>
 	<div class="body">
-		<div class="threat-wrap">
-			<div class="threat-grid">
-				<div class="threat" data-step="1"><b>S 1</b><strong>Spoofing</strong><p>Identity</p></div>
-				<div class="threat" data-step="1"><b>T 1</b><strong>Tampering</strong><p>Input</p></div>
-				<div class="threat" data-step="1"><b>R 1</b><strong>Repudiation</strong><p>Audit trail</p></div>
-				<div class="threat" data-step="2"><b>I 1</b><strong>Disclosure</strong><p>Secrets</p></div>
-				<div class="threat" data-step="2"><b>I 2</b><strong>Disclosure</strong><p>Customer data</p></div>
-				<div class="threat" data-step="2"><b>D 1</b><strong>Denial</strong><p>Availability</p></div>
-				<div class="threat" data-step="3"><b>E 1</b><strong>Escalation</strong><p>CSRF</p></div>
-				<div class="threat" data-step="3"><b>E 2</b><strong>Escalation</strong><p>Object ownership</p></div>
-				<div class="threat" data-step="3"><b>E 3</b><strong>Escalation</strong><p>Admin access</p></div>
-			</div>
-			<div class="threat-summary" data-step="2">
-				<strong>Fix in code</strong>
-				<p>Every threat has an owner, an implementation and a verification route.</p>
-			</div>
-		</div>
+		<div class="media fit" data-enter><img src="threat-model.png" alt="Kainos SEDSHED Threat Model diagram showing Public Internet (User and Malicious Users) connecting via HTTPS to the Azure Platform Container Environment (FE Web App, BE API and PostgreSQL 17 sidecar), Azure Key Vault, Dev and Prod Container Registries, and Azure Log Analytics + Workbook, annotated with High and Medium Risk STRIDE markers (S1, T1, T2, R1, I1, I2, D1, E1, E2)."></div>
 	</div>
-	<aside class="notes"><p>Start with the threat model as the source of truth. We grouped the nine risks using STRIDE: identity and account attacks, untrusted input, auditability, disclosure, denial of service and privilege escalation. Each row is an engineering ticket with an implementation and a test, not a one-off checklist.</p></aside>
+	<aside class="notes"><p>Threat model goes here.</p></aside>
 </section>
 
-<section class="slide" data-title="Threat diagram">
+<section class="slide" data-title="Threat table">
 	<canvas data-motif="lattice" data-place="corner" data-base="#283583" data-colors="#2f6b57,#61a83f,#283583" data-opacity="0.18"></canvas>
 	<div class="head">
-		<p class="kicker" data-enter>03 / Threat diagram</p>
-		<h2 data-enter>Trust boundaries now have deliberate gates.</h2>
+		<p class="kicker" data-enter>03 / Threat table</p>
 	</div>
 	<div class="body">
-		<div class="diagram" data-enter="fade" data-draw>
-			<svg viewBox="0 0 920 390" role="img" aria-label="SED Shed security flow from browser through API and data">
-				<defs>
-					<marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-						<path d="M0,0 L8,4 L0,8 Z" fill="#61a83f"></path>
-					</marker>
-				</defs>
-				<g fill="#ffffff" stroke="#283583" stroke-width="2">
-					<rect x="35" y="118" width="170" height="130" rx="12"></rect>
-					<rect x="315" y="118" width="170" height="130" rx="12"></rect>
-					<rect x="595" y="118" width="170" height="130" rx="12"></rect>
-					<rect x="595" y="295" width="170" height="70" rx="12"></rect>
-				</g>
-				<g fill="#252d4f" font-size="20" font-weight="700" text-anchor="middle">
-					<text x="120" y="174">Browser</text>
-					<text x="400" y="174">API</text>
-					<text x="680" y="174">Azure</text>
-					<text x="680" y="338">PostgreSQL</text>
-				</g>
-				<g fill="#575d6b" font-size="15" text-anchor="middle">
-					<text x="120" y="205">Headers · cache</text>
-					<text x="400" y="205">Validate · authorize</text>
-					<text x="680" y="205">Identity · secrets</text>
-					<text x="680" y="358">Owned data</text>
-				</g>
-				<g fill="none" stroke="#61a83f" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)">
-					<path d="M205 183 C250 183 270 183 315 183"></path>
-					<path d="M485 183 C530 183 550 183 595 183"></path>
-					<path d="M680 248 C680 265 680 278 680 295"></path>
-				</g>
-				<g fill="#f0f0ed" stroke="#2f6b57" stroke-width="2">
-					<circle cx="260" cy="183" r="30"></circle>
-					<circle cx="540" cy="183" r="30"></circle>
-					<circle cx="680" cy="270" r="30"></circle>
-				</g>
-				<g fill="#2f6b57" font-size="14" font-weight="700" text-anchor="middle">
-					<text x="260" y="188">HEADER</text>
-					<text x="540" y="188">VALIDATE</text>
-					<text x="680" y="275">SCOPE</text>
-				</g>
-				<g fill="#3c6428" font-size="14" text-anchor="middle">
-					<text x="260" y="232">Trust boundary 1</text>
-					<text x="540" y="232">Trust boundary 2</text>
-					<text x="680" y="388">Least privilege</text>
-				</g>
-			</svg>
+		<div class="threat-table-wrap" data-enter>
+			<table class="threat-table">
+				<thead>
+					<tr>
+						<th class="col-id">ID</th>
+						<th class="col-stride">STRIDE</th>
+						<th class="col-el">Element</th>
+						<th class="col-threat">Threat</th>
+						<th class="col-risk">Risk</th>
+						<th class="col-mit">Mitigation</th>
+						<th class="col-status">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td class="col-id">S1</td>
+						<td class="col-stride">Spoofing</td>
+						<td class="col-el">Login flow</td>
+						<td class="col-threat">Credential stuffing with leaked passwords</td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit">MFA, rate limiting, block known-breached passwords</td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">T1</td>
+						<td class="col-stride">Tampering</td>
+						<td class="col-el">Requests sent between frontend and backend</td>
+						<td class="col-threat"><ul><li>Intercepting and changing requests sent from the frontend to the backend</li><li>SQL injection or malformed payloads</li></ul></td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit"><ul><li>Restrict backend API access to within the container app's environment</li><li>Validate any request with a set schema</li><li>Accept parameterised Prisma queries only</li></ul></td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">T2</td>
+						<td class="col-stride">Tampering</td>
+						<td class="col-el">User interacts with frontend</td>
+						<td class="col-threat"><ul><li>Cross-site scripting (XSS)</li><li>Clickjacking</li></ul></td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit">Set strict Content-Security-Policy in every HTTP response header</td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">R1</td>
+						<td class="col-stride">Repudiation</td>
+						<td class="col-el">Analytics Workbook</td>
+						<td class="col-threat">Deleted or missing logs for changes made in the system</td>
+						<td class="col-risk"><span class="pill pill-med">Med</span></td>
+						<td class="col-mit"><ul><li>Proper enforcement of RBAC</li><li>Immutable audit trail and activity logs</li></ul></td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">I1</td>
+						<td class="col-stride">Information Disclosure</td>
+						<td class="col-el">PostGres DB</td>
+						<td class="col-threat"><ul><li>Password hashes stolen</li><li>PII data stolen</li></ul></td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit"><ul><li>Apply principle of least privilege for database access</li><li>Azure Managed Identities (no stored passwords)</li></ul></td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">I2</td>
+						<td class="col-stride">Information Disclosure</td>
+						<td class="col-el">Azure Key Vault</td>
+						<td class="col-threat">Environment secrets stolen</td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit"><ul><li>Apply principle of least privilege for Key Vault access</li><li>Azure Managed Identities (no stored passwords)</li><li>Redact secrets from application logs</li></ul></td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">D1</td>
+						<td class="col-stride">Denial</td>
+						<td class="col-el">Frontend requests sent to backend</td>
+						<td class="col-threat">A large batch of requests are sent to the endpoint causing the website to go down</td>
+						<td class="col-risk"><span class="pill pill-med">Med</span></td>
+						<td class="col-mit"><ul><li>Enforce a rate limiter</li><li>Azure DDoS protection</li></ul></td>
+						<td class="col-status"><span class="pill pill-part">Partially fixed</span><span class="status-note">(Azure DDOS N/A without a VNET)</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">E1</td>
+						<td class="col-stride">Elevation of Privilege</td>
+						<td class="col-el">Frontend requests sent to backend</td>
+						<td class="col-threat">A customer accesses /admin endpoints</td>
+						<td class="col-risk"><span class="pill pill-high">High</span></td>
+						<td class="col-mit"><ul><li>Use JWTs to verify sessions</li><li>Enforce RBAC</li></ul></td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+					<tr>
+						<td class="col-id">E2</td>
+						<td class="col-stride">Elevation of Privilege</td>
+						<td class="col-el">Frontend requests sent to backend</td>
+						<td class="col-threat">A user performs IDOR via unchecked URL parameters</td>
+						<td class="col-risk"><span class="pill pill-med">Med</span></td>
+						<td class="col-mit">Enforce RBAC and resource ownership checks on every request</td>
+						<td class="col-status"><span class="pill pill-fixed">Fixed</span></td>
+					</tr>
+				</tbody>
+			</table>
 		</div>
 	</div>
-	<aside class="notes"><p>The important shift is not a single firewall: it's an explicit set of trust boundaries. The browser protects itself and validates the transport. The API rejects malformed input, limits requests and verifies ownership. Azure limits workload identity and secret access. PostgreSQL receives only an authorized, bounded request. Point to the gates rather than reading every label.</p></aside>
+	<aside class="notes"><p>Threat table goes here.</p></aside>
 </section>
 
 <section class="slide" data-title="Browser">
